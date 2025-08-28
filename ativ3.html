@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atividade 3</title>
+</head>
+<body>
+    <h1>Exercício 3</h1>
+    <h3>Imagine que você tem uma lista chamada mochila com alguns itens. Adicione o item "lanterna" no final da lista.</h3>
+
+     <form id="formCadastro">
+         <input placeholder="Item 1" name="item" />
+
+         <button type="submit">CADASTRAR</button>
+    </form>
+    
+    <script>
+        var lista = []
+
+        var form = document.getElementById("formCadastro")
+        form.addEventListener("submit", function(e){
+            e.preventDefault() // Nao atualiza a página
+
+            var dados = new FormData(this)
+
+            // Recupera os items
+            var item = dados.get("item")
+            
+            lista.push(item)
+
+            if (lista.length >= 4) {
+                lista.push("lanterna")
+                console.log(lista)
+            }
+        })
+    </script>
+</body>
+</html>

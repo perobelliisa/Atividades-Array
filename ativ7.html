@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atividade 7</title>
+</head>
+<body>
+    <h1>Exercício 7</h1>
+    <h3>Você tem uma lista de animais. Mostre no console quantos animais existem nessa lista.</h3>
+
+     <form id="formCadastro">
+         <input placeholder="Animal 1" name="animal" />
+
+         <button type="submit">CADASTRAR</button>
+    </form>
+    
+    <script>
+        var lista = []
+
+        var form = document.getElementById("formCadastro")
+        form.addEventListener("submit", function(e){
+            e.preventDefault() // Nao atualiza a página
+
+            var dados = new FormData(this)
+
+            // Recupera os items
+            var item = dados.get("animal")
+            
+            lista.push(item)
+
+            if (lista.length >= 5) {
+                console.log(lista.length + lista)
+            }
+        })
+    </script>
+</body>
+</html>

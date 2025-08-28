@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atividade 12</title>
+</head>
+
+<body>
+    <h1>Exercício 12</h1>
+    <h3>Crie duas listas: frutas e legumes. Depois, junte tudo em uma lista só chamada feira.</h3>
+
+    <form id="formCadastro">
+        <input placeholder="Fruta" name="fruta" />
+        <input placeholder="Legume" name="legume" />
+
+        <button type="submit">CADASTRAR</button>
+    </form>
+
+    <script>
+
+        var form = document.getElementById("formCadastro")
+        form.addEventListener("submit", function (e) {
+            e.preventDefault() // Nao atualiza a página
+
+            // Recupera os items
+
+            var dados = new FormData(this)
+            var frutas = dados.get("fruta")
+            var legumes = dados.get("legume")
+
+            var frutas = []
+            frutas.push(frutas)
+            var legumes = []
+            legumes.push(legumes)
+            var feira = frutas.concat(legumes)
+            console.log(feira)
+
+        })
+
+
+    </script>
+</body>
+
+</html>

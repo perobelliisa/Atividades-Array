@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atividade 1</title>
+</head>
+<body>
+    <h1>Exercício 1</h1>
+    <h3>Crie uma lista chamada compras com 5 itens que você compraria no mercado. Mostre todos os itens no console.</h3>
+
+     <form id="formCadastro">
+         <input placeholder="Item 1" name="item" />
+
+         <button type="submit">CADASTRAR</button>
+    </form>
+    
+    <script>
+        var lista = []
+
+        var form = document.getElementById("formCadastro")
+        form.addEventListener("submit", function(e){
+            e.preventDefault() // Nao atualiza a página
+
+            var dados = new FormData(this)
+
+            // Recupera os items
+            var item = dados.get("item")
+            
+            lista.push(item)
+
+            if (lista.length >= 5) {
+                console.log(lista)
+            }
+        })
+    </script>
+</body>
+</html>

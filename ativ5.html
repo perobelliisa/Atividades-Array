@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atividade 5</title>
+</head>
+<body>
+    <h1>Exercício 5</h1>
+    <h3>Crie uma lista de filmes. Remova o último filme da lista e mostre qual foi removido</h3>
+
+     <form id="formCadastro">
+         <input placeholder="Filme 1" name="filme" />
+
+         <button type="submit">CADASTRAR</button>
+    </form>
+    
+    <script>
+        var lista = []
+
+        var form = document.getElementById("formCadastro")
+        form.addEventListener("submit", function(e){
+            e.preventDefault() // Nao atualiza a página
+
+            var dados = new FormData(this)
+
+            // Recupera os items
+            var item = dados.get("filme")
+            
+            lista.push(item)
+
+            if (lista.length >= 5) {
+                var filmeRemovido = lista.pop()
+                console.log("Continuam na lista:" ,lista + " Foi removido:" ,filmeRemovido)
+            }
+        })
+    </script>
+</body>
+</html>

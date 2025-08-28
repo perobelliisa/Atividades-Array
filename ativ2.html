@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atividade 2</title>
+</head>
+<body>
+    <h1>Exercício 2</h1>
+    <h3>Você tem uma lista de cores: ["vermelho", "azul", "verde", "amarelo"].  Mostre no console qual é a primeira cor e qual é a última.</h3>
+
+     <form id="formCadastro">
+         <input placeholder="Cor 1" name="cor" />
+
+         <button type="submit">CADASTRAR</button>
+    </form>
+    
+    <script>
+        var lista = []
+
+        var form = document.getElementById("formCadastro")
+        form.addEventListener("submit", function(e){
+            e.preventDefault() // Nao atualiza a página
+
+            var dados = new FormData(this)
+
+            // Recupera os items
+            var item = dados.get("cor")
+            
+            lista.push(item)
+
+            if (lista.length >= 4) {
+                console.log(lista [0])
+                console.log(lista [lista.length - 1 ])
+            }
+        })
+    </script>
+</body>
+</html>
